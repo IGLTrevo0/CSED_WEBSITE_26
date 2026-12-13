@@ -292,20 +292,15 @@ export default function About() {
   return (
     <section
       id="about"
-      data-nav-theme="light"
+      data-nav-theme="dark"
       ref={containerRef}
-      className="relative w-full text-black flex overflow-hidden mt-[80px]"
+      className="relative w-full flex overflow-hidden mt-[80px]"
       style={{
         height: "calc(100vh - 80px)",
-        /* No z-index here so it doesn't create a stacking context */
+        /* No z-index here so it doesn't create a stacking context.
+           No background: the site background shows through. */
       }}
     >
-      {/* 
-        Full white background for About section. 
-        z-index 0 puts it behind the GlobeScene canvas (which is z-index 5).
-      */}
-      <div className="absolute inset-0 bg-white" style={{ zIndex: 0 }} />
-
       <div style={revealStyle} className="absolute inset-0 pointer-events-none z-30">
         <canvas ref={rayCanvasRef} className="absolute top-0 left-0" style={{ opacity: 1 }} />
       </div>
@@ -320,11 +315,11 @@ export default function About() {
       {/* Left spacer column — purely to push content rightwards, transparent so globe shows through */}
       <div className="w-[35%] h-full hidden md:block pointer-events-none flex-shrink-0 relative" style={{ zIndex: 20 }} />
 
-      {/* Right content column — white background, text readable above canvas */}
+      {/* Right content column — transparent, text sits above the globe canvas */}
       <div className="about-content w-full md:w-[65%] h-full relative" style={{ zIndex: 20 }}>
         <div style={revealStyle} className="w-full h-full flex flex-col justify-center px-6 sm:px-10">
 
-        <div className="flex flex-wrap items-center gap-2 md:gap-3 text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold tracking-wide text-black mb-6 md:mb-8">
+        <div className="flex flex-wrap items-center gap-2 md:gap-3 text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold tracking-wide mb-6 md:mb-8">
           <span ref={taglineRef} className="anim-tagline">Our Social Entrepreneurship Journey</span>
           <span ref={starRef} className="text-[#E50914] text-2xl md:text-4xl inline-block origin-center filter drop-shadow-[0_0_8px_rgba(229,9,20,0.5)]">✦</span>
         </div>
@@ -362,12 +357,6 @@ export default function About() {
         <div ref={welcomeBlockRef} className="welcome-inline-block" style={{ display: "none" }}>
           <div ref={welcomeTextRef} className="welcome-inline-text" />
         </div>
-        </div>
-      </div>
-
-      <div className="absolute right-0 bottom-0 h-[45vh] sm:h-[55vh] md:h-[70vh] w-[70vw] sm:w-[50vw] md:w-[35vw] flex items-end justify-end z-0 pointer-events-none opacity-40 md:opacity-90">
-        <div style={revealStyle} className="w-full h-full">
-          <img src="/hero-portrait-csed.png" alt="CSED Hero Portrait" className="w-full h-full object-contain object-right-bottom" />
         </div>
       </div>
     </section>

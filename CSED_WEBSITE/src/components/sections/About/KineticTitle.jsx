@@ -17,12 +17,12 @@ export default function KineticTitle({ startAnimation = false }) {
       onComplete: () => {
         if (aboutTopRef.current) aboutTopRef.current.classList.add("neon-flicker-red");
         if (aboutBottomRef.current) aboutBottomRef.current.classList.add("neon-flicker-red");
-        if (csedRef.current) csedRef.current.classList.add("neon-flicker-black");
+        if (csedRef.current) csedRef.current.classList.add("neon-flicker-light");
 
         flickerTimeout = window.setTimeout(() => {
           if (aboutTopRef.current) aboutTopRef.current.classList.remove("neon-flicker-red");
           if (aboutBottomRef.current) aboutBottomRef.current.classList.remove("neon-flicker-red");
-          if (csedRef.current) csedRef.current.classList.remove("neon-flicker-black");
+          if (csedRef.current) csedRef.current.classList.remove("neon-flicker-light");
         }, 6000);
       }
     });
@@ -103,10 +103,10 @@ export default function KineticTitle({ startAnimation = false }) {
         {/* Inner Reveal */}
         <div 
           ref={aboutInnerRef}
-          className="absolute top-1/2 left-0 w-full h-[40px] sm:h-[60px] -translate-y-1/2 flex items-center justify-center z-10 origin-center bg-white"
+          className="absolute top-1/2 left-0 w-full h-[40px] sm:h-[60px] -translate-y-1/2 flex items-center justify-center z-10 origin-center"
         >
           <span
-            className="text-black text-xl sm:text-3xl md:text-4xl font-black tracking-[0.3em] sm:tracking-[0.4em]"
+            className="text-xl sm:text-3xl md:text-4xl font-black tracking-[0.3em] sm:tracking-[0.4em]"
             spellCheck={false}
             autoCorrect="off"
             autoComplete="off"
@@ -130,7 +130,7 @@ export default function KineticTitle({ startAnimation = false }) {
       <div ref={maskRef} className="relative overflow-hidden flex items-center h-full">
         <div 
           ref={csedRef}
-          className="text-black whitespace-nowrap"
+          className="whitespace-nowrap"
         >
           C S E D
         </div>
