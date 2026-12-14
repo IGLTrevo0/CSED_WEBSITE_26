@@ -328,10 +328,10 @@ export function HeroShowcase({
             x={wordBounds.x + wordBounds.width / 2}
             y={wordBounds.y + 65}
             textAnchor="middle"
-            fontSize={60}
+            fontSize={20}
             fontWeight={900}
             fill="#E11D2E"
-            textLength={wordBounds.width * 0.55}
+            textLength={wordBounds.width * 0.2}
             lengthAdjust="spacingAndGlyphs"
             className="svg-text"
           >
