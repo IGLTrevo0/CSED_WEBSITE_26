@@ -8,6 +8,7 @@ import Events   from "./components/sections/Events/Events";
 import Blogs    from "./components/sections/Blogs/Blogs";
 import Board    from "./components/sections/Board/Board";
 import GlobeScene from "./scene/GlobeScene";
+import SectionGradientBand from "./components/layout/SectionGradientBand";
 import { useIntroStore } from "./store/introStore";
 import "./App.css";
 
@@ -90,10 +91,12 @@ function App() {
         <Navbar />
         <main>
           <Home />
-          <About />
-          <Events />
-          <Blogs />
-          <Board />
+          <SectionGradientBand
+            about={<About />}
+            events={<Events />}
+            blogs={<Blogs />}
+            board={<Board />}
+          />
         </main>
         <Footer />
       </div>
